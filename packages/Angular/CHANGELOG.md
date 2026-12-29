@@ -1,5 +1,22 @@
 # @mj-biz-apps/common-ng
 
+## 7.2.0
+
+### Patch Changes
+
+- 679d550: Add a `jsdom` Vitest project (`*.dom.test.ts` / `*.dom.spec.ts`) with Angular `TestBed` setup and external template/style inlining in `@mj-biz-apps/common-ng`, and add the first DOM template rendering tests for `AddressEditorComponent` covering the street-vs-locality headline branch (#302).
+- 4b46600: Fix empty-string separator in organization party lookup queries (#389), add `SetZoneForTests` / `ClearZoneForTests` public test hooks to `BusinessTimeZoneEngine` (#301), declare `@types/node` in `packages/Entities` (#317), hide `bizapps-related-chips` when `(Navigate)` is unbound (#318), and add component delete-fallback tests for `AddressEditorComponent` (#305).
+- 8bd54af: Add DOM-rendered Angular TestBed regression tests for `CommonDashboardPageComponent` pinning the `[Error]="Headline.Error"` stat-row binding and all four `@if (Headline.ReadFailed)` "Could not be read" template guards when the directory summary query fails (#304).
+- f1bc38d: Add component-level unit tests for `RelatedChipsComponent` pinning the pre-read and post-read stale-read generation/destroy guards and clear-before-reread behavior (#303).
+- e69582b: Render clickable `bizapps-stat-tile` elements as a native `<button type="button">` and inert tiles as a `<div>`, removing hand-built `role`, `tabindex`, and keyboard activation/Space-scroll handlers while keeping `Clickable` override precedence, em-dash rendering, and `<mj-stat-tile>` composition (#309).
+- Updated dependencies [6be0e57]
+- Updated dependencies [832022d]
+- Updated dependencies [4b46600]
+- Updated dependencies [c994cfb]
+- Updated dependencies [55ed76d]
+- Updated dependencies [5655f02]
+  - @mj-biz-apps/common-entities@7.2.0
+
 ## 7.1.0
 
 ### Minor Changes

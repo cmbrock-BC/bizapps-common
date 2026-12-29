@@ -1,5 +1,22 @@
 # @mj-biz-apps/common-server
 
+## 7.2.0
+
+### Patch Changes
+
+- 832022d: Harden repository and CI guards: reject exact own-package version pins (#342), allow `refs/tags/` expressions and catch REST merges in `check-release-pushes` (#339, #334), reject shallow clones, `.mj-sync.json` defaults drift, and boilerplate-only seeds in `check-release-seed-cadence` (#337, #336, #335), remove unused `simple-git` devDependency (#332), tighten nested-delete and layered-view unit guards (#328, #325), and add local `lint:entityfield-sequence` / `lint:no-prune` scripts (#322).
+- 64e7c3c: Add Axis 5 `BaseInboxMessageAction` plugins (`LinkMessageToPersonAction`, `LinkMessageToOrganizationAction`, `LogPersonCommunicationAction`) registered via `LoadBizAppsCommonServer()` so MJ Inbox automatically offers 1-click Person/Organization linking and explicit-consent CRM timeline logging strictly under the caller's `ContextUser`.
+- Updated dependencies [6be0e57]
+- Updated dependencies [832022d]
+- Updated dependencies [4b46600]
+- Updated dependencies [c994cfb]
+- Updated dependencies [55ed76d]
+- Updated dependencies [5655f02]
+  - @mj-biz-apps/common-entities@7.2.0
+  - @mj-biz-apps/common-actions@7.2.0
+  - @mj-biz-apps/common-activity-sync@7.2.0
+  - @mj-biz-apps/common-core-entities-server@7.2.0
+
 ## 7.1.0
 
 ### Patch Changes

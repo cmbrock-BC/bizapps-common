@@ -1,5 +1,19 @@
 # Change Log - mj_generatedentities
 
+## 7.2.0
+
+### Minor Changes
+
+- 6be0e57: Ship five Layer 2 built-in Data Explorer `MJ: User Views` plus two Entity-Bound 360° Record Dashboards (`Person 360 — Record Dashboard` and `Organization 360 — Record Dashboard`, with eight parameterized companion views wired into inline Grid Row Expansion) for BizApps Common, with paired `UI`-role `MJ: Resource Permissions`, updated `metadata/.mj-sync.json` sync ordering (`user-views` → `dashboards` → `resource-permissions`), and `docs/BUILT_IN_VIEWS.md`.
+- 4b46600: Fix empty-string separator in organization party lookup queries (#389), add `SetZoneForTests` / `ClearZoneForTests` public test hooks to `BusinessTimeZoneEngine` (#301), declare `@types/node` in `packages/Entities` (#317), hide `bizapps-related-chips` when `(Navigate)` is unbound (#318), and add component delete-fallback tests for `AddressEditorComponent` (#305).
+- c994cfb: Add PostgreSQL-only forward migration (`V202612220101__v7.2.x__Deduplicate_SchemaInfo.pg-only.sql`) to remove the duplicate `__mj_BizAppsCommon` `SchemaInfo` row, ensure exactly one canonical `__mj_bizappscommon` row remains on fresh installs and upgrades, and normalize mixed-case `Entity.SchemaName` rows (`ConsentPurpose`, `ContactMethodConsent`, `ContactMethodConsentHistory`) so `vwEntities` resolves cleanly on PostgreSQL.
+- 55ed76d: Curate `(Default)` view columns for `MJ_BizApps_Common: People` (6 columns: `DisplayName`, `Title`, `CurrentOrganizationName`, `PrimaryEmail`, `PrimaryPhone`, `Status` with explicit column widths) and `MJ_BizApps_Common: Organizations` (7 columns: `Name`, `OrganizationType`, `Website`, `PrimaryPhone`, `PrimaryAddressCity`, `PrimaryAddressCountry`, `Status`), hiding redundant/duplicate fields and pinning `AutoUpdateDefaultInView: false` so CodeGen preserves these defaults.
+- 5655f02: Fix PostgreSQL `Entity.SchemaName` casing for the three Contact Method Consent entities (`ConsentPurpose`, `ContactMethodConsent`, `ContactMethodConsentHistory`), restore any `EntityField` / `EntityFieldValue` metadata pruned by `R__RefreshMetadata.pg-only.sql` on upgraded PostgreSQL hosts running MJ v6.1.0+, and add CI + `pg-finalize.mjs` guards to prevent recurrence.
+
+### Patch Changes
+
+- 832022d: Harden repository and CI guards: reject exact own-package version pins (#342), allow `refs/tags/` expressions and catch REST merges in `check-release-pushes` (#339, #334), reject shallow clones, `.mj-sync.json` defaults drift, and boilerplate-only seeds in `check-release-seed-cadence` (#337, #336, #335), remove unused `simple-git` devDependency (#332), tighten nested-delete and layered-view unit guards (#328, #325), and add local `lint:entityfield-sequence` / `lint:no-prune` scripts (#322).
+
 ## 7.1.0
 
 ### Minor Changes
